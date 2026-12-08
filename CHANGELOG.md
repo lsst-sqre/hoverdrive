@@ -7,6 +7,15 @@ Find changes for the upcoming release in the project's [changelog.d directory](h
 
 <!-- scriv-insert-here -->
 
+<a id='changelog-0.2.4'></a>
+## 0.2.4 (2026-12-08)
+
+### Other changes
+
+- Hoverdrive now uses [HTTPX2](https://pydantic.dev/docs/httpx2/get-started/migration/) instead of HTTPX for its requests to the Ook API, following Safir 16.0.0, which Hoverdrive now requires and which switched all of its interfaces to HTTPX2 because HTTPX is no longer publicly maintained. Slack alerts, when enabled, are sent through Safir and so also use HTTPX2. Hoverdrive's API and configuration are unchanged, but there are a few differences that operators may notice: HTTPX2 verifies TLS certificates against the operating system's trust store rather than the certifi bundle, requests to Ook are sent with a `User-Agent` of `python-httpx2/<version>` rather than `python-httpx/<version>`, and the HTTP client loggers are named `httpx2` and `httpcore2` rather than `httpx` and `httpcore`.
+
+- Update pinned dependencies, including Safir 16.0.0, FastAPI 0.165.2, Uvicorn 0.56.0, and uv 0.13.13, with uv updated in the Dockerfile, CI, and pre-commit configuration as well as `uv.lock`.
+
 <a id='changelog-0.2.3'></a>
 ## 0.2.3 (2026-11-19)
 
