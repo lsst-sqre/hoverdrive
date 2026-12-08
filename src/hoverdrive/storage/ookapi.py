@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from pydantic import BaseModel, Field, RootModel
 from structlog.stdlib import BoundLogger
 from uritemplate import expand, variable
@@ -19,7 +19,7 @@ class OokClient:
         The base URL of the Ook API.
         Example: "https://roundtable.lsst.cloud/ook"
     http_client
-        The httpx client to use for making requests.
+        The HTTPX2 client to use for making requests.
     """
 
     def __init__(

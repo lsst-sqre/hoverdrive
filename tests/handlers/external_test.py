@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import pytest
 import respx
-from httpx import AsyncClient, Response
+from httpx import Response
+from httpx2 import AsyncClient
 
 from hoverdrive.config import config
 
@@ -25,10 +26,10 @@ async def test_get_index(client: AsyncClient) -> None:
 
 @pytest.mark.asyncio
 async def test_get_column_docs_redirect(
-    client: AsyncClient, respx_mock: respx.Router
+    client: AsyncClient, httpx2_mock: respx.Router
 ) -> None:
     """Test ``GET /hoverdrive/column-docs-redirect``."""
-    respx_mock.get(
+    httpx2_mock.get(
         "https://roundtable.lsst.cloud/ook/links/domains/sdm/schemas/"
         "dp02_dc2_catalogs/tables/Object/columns/detect_isPrimary"
     ).mock(
@@ -61,10 +62,10 @@ async def test_get_column_docs_redirect(
 
 @pytest.mark.asyncio
 async def test_get_table_docs_redirect(
-    client: AsyncClient, respx_mock: respx.Router
+    client: AsyncClient, httpx2_mock: respx.Router
 ) -> None:
     """Test ``GET /hoverdrive/table-docs-redirect``."""
-    respx_mock.get(
+    httpx2_mock.get(
         "https://roundtable.lsst.cloud/ook/links/domains/sdm/schemas/"
         "dp02_dc2_catalogs/tables/Object"
     ).mock(
