@@ -7,7 +7,7 @@ from contextlib import aclosing, asynccontextmanager
 from dataclasses import dataclass
 from typing import Self
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from structlog.stdlib import BoundLogger
 
 from hoverdrive.services.links import LinksService
